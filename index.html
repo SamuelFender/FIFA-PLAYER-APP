@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#070B12"/>
+<title>ELITE Village | FIFA World Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#070B12;--bg2:#0D1320;--card:#111827;--card2:#1a2234;--bdr:#1e293b;--gold:#C5A34E;--gold2:#9a7d3a;--goldg:#c5a34e22;--blue:#3B82F6;--teal:#14B8A6;--grn:#22C55E;--red:#EF4444;--purp:#A855F7;--t1:#F1F5F9;--t2:#94A3B8;--t3:#64748B;--ff:'Outfit',sans-serif;--fm:'Space Mono',monospace}
+html,body{background:var(--bg);color:var(--t1);font-family:var(--ff);overflow:hidden;height:100%;width:100%;touch-action:manipulation}
+#root{height:100%}
+.phone{width:100%;max-width:420px;height:100%;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:8px 20px;font-size:12px;color:var(--t2);background:var(--bg);flex-shrink:0}
+.sbar-time{font-weight:700;font-family:var(--fm)}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--bg2);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-av{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#8B6914);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--bg)}
+.hdr-name{font-size:16px;font-weight:700;letter-spacing:-0.3px}
+.hdr-sub{font-size:11px;color:var(--t2)}
+.hdr-lang{width:36px;height:36px;border-radius:10px;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;background:transparent}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 16px 90px;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{display:none}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;display:flex;justify-content:space-around;align-items:center;background:var(--bg2);border-top:1px solid var(--bdr);padding:6px 0;padding-bottom:max(8px,env(safe-area-inset-bottom));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;min-width:44px;position:relative;transition:all .2s}
+.tab-icon{font-size:22px;transition:transform .2s}
+.tab-label{font-size:9px;color:var(--t3);font-weight:600;letter-spacing:.3px}
+.tab.active .tab-icon{transform:scale(1.15)}
+.tab.active .tab-label{color:var(--gold)}
+.tab.active::after{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:2px;background:var(--gold)}
+.tab-dot{position:absolute;top:4px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.cd{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:16px;margin-bottom:12px}
+.cd-title{font-size:11px;font-weight:700;color:var(--t3);letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px}
+.sec{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:14px}
+.sec span{color:var(--gold)}
+.match{background:linear-gradient(135deg,#0F172A,#1E1B4B);border:1px solid #312E81;border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.match::before{content:'';position:absolute;top:-40%;right:-20%;width:150px;height:150px;background:radial-gradient(circle,var(--goldg),transparent 70%);pointer-events:none}
+.match-lbl{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.match-vs{font-size:20px;font-weight:800;margin-bottom:6px}
+.match-info{font-size:12px;color:var(--t2);line-height:1.5}
+.cd-row{display:flex;gap:8px;margin-top:12px}
+.cd-unit{flex:1;background:#1a1744;border:1px solid #312E81;border-radius:10px;padding:6px;text-align:center}
+.cd-num{font-size:20px;font-weight:800;font-family:var(--fm);color:var(--gold)}
+.cd-lbl{font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px}
+.evtol-mini{background:linear-gradient(135deg,#0C1922,#0F2027);border:1px solid #1a3a4a;border-radius:16px;padding:16px;margin-bottom:12px}
+.evtol-path{display:flex;align-items:center;gap:8px;margin:12px 0}
+.ev-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal)}
+.ev-line{flex:1;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold));position:relative}
+.ev-line::after{content:'✈';position:absolute;top:-9px;font-size:14px;animation:fly 3s infinite}
+@keyframes fly{0%{left:15%}100%{left:80%}}
+.ev-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--t2)}
+.ev-time{text-align:center;margin:12px 0 4px}
+.ev-big{font-family:var(--fm);font-size:32px;font-weight:800;color:var(--teal)}
+.ev-sub{font-size:11px;color:#5eead4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.st-top{display:flex;justify-content:space-between;align-items:center}
+.st-icon{font-size:18px}
+.st-trend{font-size:10px;font-weight:700}
+.st-trend.up{color:var(--grn)}.st-trend.dn{color:var(--red)}.st-trend.flat{color:var(--t3)}
+.st-val{font-size:26px;font-weight:800;font-family:var(--fm);letter-spacing:-1px}
+.st-lbl{font-size:10px;color:var(--t2);font-weight:500}
+.st-bar{width:100%;height:4px;background:var(--bg);border-radius:2px;margin-top:4px}
+.st-fill{height:4px;border-radius:2px;transition:width 1s ease}
+.sched-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bdr)}
+.sched-item:last-child{border-bottom:none}
+.sched-dot{width:3px;height:24px;border-radius:2px;flex-shrink:0}
+.sched-time{font-family:var(--fm);font-size:10px;color:var(--t3);min-width:55px}
+.sched-evt{font-size:12px;font-weight:500}
+.btn{width:100%;padding:12px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--ff);letter-spacing:.3px;border:none;transition:all .2s;-webkit-appearance:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#8B6914);color:var(--bg)}
+.btn-gold:active{transform:scale(.97)}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn-outline:active{background:var(--goldg)}
+.btn-sm{padding:8px 14px;font-size:12px;width:auto;border-radius:8px}
+.sel{width:100%;background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;color:var(--t1);font-family:var(--ff);font-size:14px;appearance:none;cursor:pointer;outline:none}
+.sel:focus{border-color:var(--gold)}
+option{background:var(--bg);color:var(--t1)}
+.slot{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;margin-bottom:6px}
+.slot-open{background:#0a1f0f;border:1px solid #166534;cursor:pointer}
+.slot-open:active{background:#0f2914}
+.slot-taken{background:#1a0a0a;border:1px solid #7f1d1d;opacity:.55}
+.slot-l{display:flex;align-items:center;gap:8px}
+.slot-t{font-family:var(--fm);font-size:11px;font-weight:700}
+.slot-f{font-size:11px;color:var(--t2)}
+.slot-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:6px}
+.slot-g{background:#166534;color:var(--grn)}.slot-r{background:#7f1d1d;color:#fca5a5}
+.ctrl{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bdr)}
+.ctrl:last-child{border-bottom:none}
+.ctrl-l{display:flex;align-items:center;gap:10px}
+.ctrl-ico{font-size:20px;width:30px;text-align:center}
+.ctrl-name{font-size:14px;font-weight:500}
+.ctrl-sub{font-size:10px;color:var(--t3)}
+.tgl{width:44px;height:26px;border-radius:13px;background:var(--bdr);position:relative;cursor:pointer;transition:all .3s;flex-shrink:0}
+.tgl.on{background:var(--gold)}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;transition:all .3s}
+.tgl.on::after{left:21px}
+.temp{display:flex;align-items:center;gap:10px}
+.temp-b{width:32px;height:32px;border-radius:8px;background:var(--bg);border:1px solid var(--bdr);color:var(--t1);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;cursor:pointer}
+.temp-b:active{border-color:var(--gold)}
+.temp-v{font-family:var(--fm);font-size:18px;font-weight:700;min-width:50px;text-align:center}
+.bus{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bdr)}
+.bus:last-child{border-bottom:none}
+.bus-name{font-size:13px;font-weight:600}
+.bus-to{font-size:10px;color:var(--t3)}
+.bus-eta{font-family:var(--fm);font-size:13px;font-weight:700}
+.bus-s{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:700}
+.bus-ok{background:#166534;color:var(--grn)}.bus-late{background:#7f1d1d;color:#fca5a5}
+.meal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.meal-nm{font-size:15px;font-weight:700}
+.meal-tm{font-size:10px;color:var(--t3);font-family:var(--fm)}
+.meal-tags{display:flex;flex-wrap:wrap;gap:6px}
+.meal-tag{padding:6px 10px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--t2)}
+.vrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bdr)}
+.vrow:last-child{border-bottom:none}
+.vrow-name{font-size:13px;font-weight:600}
+.vrow-sub{font-size:10px;color:var(--t3)}
+.vrow-here{font-size:10px;color:var(--gold);font-weight:600}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;z-index:100;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);border:1px solid var(--bdr);border-radius:20px 20px 0 0;padding:20px 20px 32px;width:100%;max-width:420px;animation:slideUp .3s}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:var(--bdr);margin:0 auto 16px}
+.modal h3{font-size:17px;font-weight:700;margin-bottom:14px}
+.lang-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;transition:all .15s;margin-bottom:4px}
+.lang-opt:active{background:var(--bg)}
+.lang-opt.sel{background:var(--goldg);border:1px solid var(--gold2)}
+.lang-fl{font-size:24px}
+.lang-nm{font-size:14px;font-weight:500}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.mood{padding:10px 14px;background:transparent;border:1px solid var(--bdr);border-radius:10px;font-size:13px;color:var(--t1);cursor:pointer;font-family:var(--ff);transition:all .15s}
+.mood:active,.mood.picked{background:var(--goldg);border-color:var(--gold)}
+.irow{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--bdr)}
+.irow:last-child{border-bottom:none}
+.irow-l{color:var(--t3)}
+.irow-r{font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.pill-live{background:var(--grn);color:var(--bg);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.diets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.diet{padding:8px 12px;border-radius:8px;font-size:12px;background:transparent;border:1px solid var(--bdr);color:var(--t1);cursor:pointer;font-family:var(--ff)}
+.diet:active{border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+const{useState,useEffect}=React;
+
+const P={name:"Kylian Mbappé",flag:"🇫🇷",num:10,pos:"Forward",village:"Greensboro",hotel:"Hotel A",room:"Suite 401"};
+const LANGS=[{c:"en",l:"English",f:"🇺🇸"},{c:"fr",l:"Français",f:"🇫🇷"},{c:"es",l:"Español",f:"🇪🇸"},{c:"pt",l:"Português",f:"🇧🇷"},{c:"ar",l:"العربية",f:"🇸🇦"},{c:"de",l:"Deutsch",f:"🇩🇪"},{c:"ja",l:"日本語",f:"🇯🇵"},{c:"ko",l:"한국어",f:"🇰🇷"}];
+const VIL=["Greensboro","Jamestown","High Point","Lexington","Winston-Salem","Kernersville"];
+const INIT_SLOTS=[{t:"6:00 AM",f:"Main Pitch",s:"a"},{t:"8:00 AM",f:"Main Pitch",s:"b",tm:"Brazil 🇧🇷"},{t:"10:00 AM",f:"Main Pitch",s:"a"},{t:"6:00 AM",f:"Mini Pitch A",s:"a"},{t:"8:00 AM",f:"Mini Pitch A",s:"b",tm:"France 🇫🇷"},{t:"10:00 AM",f:"Mini Pitch B",s:"a"},{t:"12:00 PM",f:"Sand Gym",s:"a"},{t:"2:00 PM",f:"Mini Pitch B",s:"b",tm:"Argentina 🇦🇷"}];
+const WEL=[{l:"Sleep",v:87,u:"%",i:"🌙",tr:"+3",c:"#A855F7"},{l:"Recovery",v:92,u:"%",i:"💪",tr:"+5",c:"#22C55E"},{l:"Hydration",v:78,u:"%",i:"💧",tr:"-2",c:"#3B82F6"},{l:"Mental",v:95,u:"%",i:"🧠",tr:"+1",c:"#F59E0B"},{l:"Heart Rate",v:52,u:"bpm",i:"❤️",tr:"0",c:"#EF4444"},{l:"Body Temp",v:98.2,u:"°F",i:"🌡️",tr:"0",c:"#14B8A6"}];
+const MENU=[{m:"Breakfast",t:"6–9:30 AM",i:"🌅",items:["Eggs Benedict","Fruit Bowl","Avocado Toast","Protein Shake","Croissants"]},{m:"Lunch",t:"11:30–2 PM",i:"☀️",items:["Grilled Salmon","Quinoa Bowl","Chicken Caesar","Sushi Platter","Pasta"]},{m:"Dinner",t:"5:30–9 PM",i:"🌙",items:["Filet Mignon","Sea Bass","Lamb Tagine","Veg Curry","Coq au Vin"]}];
+const BUS=[{r:"Village Express",to:"High Point",eta:"12 min",ok:true},{r:"Stadium Shuttle",to:"Stadium",eta:"8 min",ok:true},{r:"Airport Link",to:"PTI Airport",eta:"25 min",ok:false}];
+
+function Countdown(){
+  const[t,sT]=useState({d:4,h:12,m:37,s:22});
+  useEffect(()=>{const i=setInterval(()=>sT(p=>{let{d,h,m,s}=p;s--;if(s<0){s=59;m--}if(m<0){m=59;h--}if(h<0){h=23;d--}if(d<0)d=0;return{d,h,m,s}}),1000);return()=>clearInterval(i)},[]);
+  return <div className="cd-row">{[["d",t.d],["hr",t.h],["min",t.m],["sec",t.s]].map(([l,v])=><div key={l} className="cd-unit"><div className="cd-num">{String(v).padStart(2,"0")}</div><div className="cd-lbl">{l}</div></div>)}</div>;
+}
+
+function Home(){return<>
+  <div className="sec">Welcome, <span>{P.name}</span> {P.flag}</div>
+  <div className="match"><div className="match-lbl">⚽ Next Match</div><div className="match-vs">🇫🇷 France vs. Brazil 🇧🇷</div><div className="match-info">June 18, 2026 · 8:00 PM<br/>Greensboro Stadium</div><Countdown/></div>
+  <div className="evtol-mini"><div style={{fontSize:11,color:"#5eead4",fontWeight:700,letterSpacing:.8,textTransform:"uppercase"}}>Quick eVTOL</div><div className="evtol-path"><div className="ev-dot"/><div className="ev-line"/><div className="ev-dot"/></div><div className="ev-ends"><span>Village</span><span>Stadium</span></div><div className="ev-time"><span className="ev-big">3:42</span><br/><span className="ev-sub">min flight</span></div><button className="btn btn-gold" style={{marginTop:8}}>Book eVTOL →</button></div>
+  <div className="stats">{WEL.slice(0,4).map(w=><div key={w.l} className="st"><div className="st-top"><span className="st-icon">{w.i}</span><span className={`st-trend ${+w.tr>0?"up":+w.tr<0?"dn":"flat"}`}>{+w.tr>0?"↑":+w.tr<0?"↓":"—"}{Math.abs(+w.tr)}</span></div><div className="st-val" style={{color:w.c}}>{w.v}<span style={{fontSize:11,color:"var(--t3)",fontWeight:400}}>{w.u}</span></div><div className="st-lbl">{w.l}</div><div className="st-bar"><div className="st-fill" style={{width:`${Math.min(w.v,100)}%`,background:w.c}}/></div></div>)}</div>
+  <div className="cd"><div className="cd-title">Today's Schedule</div>{[{t:"6:30 AM",e:"Morning Recovery",c:"#14B8A6"},{t:"9:00 AM",e:"Tactical Training",c:"#3B82F6"},{t:"12:00 PM",e:"Lunch",c:"#C5A34E"},{t:"2:00 PM",e:"Film Review",c:"#A855F7"},{t:"4:30 PM",e:"Pitch Practice",c:"#22C55E"},{t:"7:00 PM",e:"Team Dinner",c:"#C5A34E"}].map((s,i)=><div key={i} className="sched-item"><div className="sched-dot" style={{background:s.c}}/><div className="sched-time">{s.t}</div><div className="sched-evt">{s.e}</div></div>)}</div>
+  <div className="cd"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}><div className="cd-title" style={{margin:0}}>Live Transit</div><span className="pill pill-live">● LIVE</span></div>{BUS.map((b,i)=><div key={i} className="bus"><div><div className="bus-name">🚌 {b.r}</div><div className="bus-to">→ {b.to}</div></div><div style={{textAlign:"right"}}><div className="bus-eta">{b.eta}</div><span className={`bus-s ${b.ok?"bus-ok":"bus-late"}`}>{b.ok?"on-time":"delayed"}</span></div></div>)}</div>
+</>}
+
+function EVTOL(){
+  const[from,sF]=useState("Greensboro");const[to,sT]=useState("High Point");
+  return<><div className="sec"><span>eVTOL</span> Air Taxi</div>
+  <div className="evtol-mini"><label style={{fontSize:11,color:"var(--t3)",display:"block",marginBottom:4}}>From</label><select className="sel" value={from} onChange={e=>sF(e.target.value)}>{VIL.map(v=><option key={v}>{v} Village</option>)}</select><div className="evtol-path"><div className="ev-dot"/><div className="ev-line"/><div className="ev-dot"/></div><label style={{fontSize:11,color:"var(--t3)",display:"block",marginBottom:4}}>To</label><select className="sel" value={to} onChange={e=>sT(e.target.value)}>{VIL.filter(v=>v!==from).map(v=><option key={v}>{v} Village</option>)}<option>Greensboro Stadium</option><option>PTI Airport</option></select><div className="ev-time" style={{margin:"16px 0 4px"}}><span className="ev-big">4:12</span><br/><span className="ev-sub">minutes estimated</span></div><button className="btn btn-gold">Confirm Booking →</button></div>
+  <div className="cd"><div className="cd-title">Aircraft Info</div>{[["Aircraft","Joby S4"],["Capacity","4 + pilot"],["Speed","200 mph"],["Emissions","Zero"],["Noise","45 dB"],["Hours","6AM–10PM"]].map(([l,v],i)=><div key={i} className="irow"><span className="irow-l">{l}</span><span className="irow-r">{v}</span></div>)}</div></>
+}
+
+function Fields(){
+  const[slots,sS]=useState(INIT_SLOTS);
+  const book=i=>sS(p=>p.map((s,j)=>j===i?{...s,s:"b",tm:"France 🇫🇷"}:s));
+  return<><div className="sec"><span>Field</span> Reservations</div><div className="cd"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}><div className="cd-title" style={{margin:0}}>Today's Slots</div><button className="btn btn-outline btn-sm">Tomorrow →</button></div>{slots.map((s,i)=><div key={i} className={`slot ${s.s==="a"?"slot-open":"slot-taken"}`} onClick={()=>s.s==="a"&&book(i)}><div className="slot-l"><span className="slot-t">{s.t}</span><span className="slot-f">{s.f}</span></div><span className={`slot-badge ${s.s==="a"?"slot-g":"slot-r"}`}>{s.s==="a"?"Book":s.tm}</span></div>)}</div></>
+}
+
+function Wellness(){
+  const[mood,sM]=useState(null);
+  return<><div className="sec"><span>Wellness</span> Check-In</div><div className="stats">{WEL.map(w=><div key={w.l} className="st"><div className="st-top"><span className="st-icon">{w.i}</span><span className={`st-trend ${+w.tr>0?"up":+w.tr<0?"dn":"flat"}`}>{+w.tr>0?"↑":+w.tr<0?"↓":"—"}{Math.abs(+w.tr)}</span></div><div className="st-val" style={{color:w.c}}>{w.v}<span style={{fontSize:11,color:"var(--t3)",fontWeight:400}}>{w.u}</span></div><div className="st-lbl">{w.l}</div><div className="st-bar"><div className="st-fill" style={{width:`${Math.min(w.v,100)}%`,background:w.c}}/></div></div>)}</div><div className="cd"><div className="cd-title">How are you feeling?</div><div className="moods">{["💪 Strong","😴 Tired","🤕 Sore","😊 Great","😐 Neutral","🔥 Match Ready"].map(m=><button key={m} className={`mood ${mood===m?"picked":""}`} onClick={()=>sM(m)}>{m}</button>)}</div>{mood&&<div style={{marginTop:12,fontSize:12,color:"var(--grn)"}}>✓ Recorded: {mood}</div>}</div></>
+}
+
+function Room(){
+  const[temp,sTemp]=useState(72);const[lights,sL]=useState(true);const[dnd,sD]=useState(false);const[cur,sC]=useState(true);const[mus,sM]=useState(false);
+  return<><div className="sec"><span>Room</span> · {P.room}</div><div className="cd"><div className="cd-title">Smart Controls</div>
+  <div className="ctrl"><div className="ctrl-l"><div className="ctrl-ico">💡</div><div><div className="ctrl-name">Lights</div><div className="ctrl-sub">{lights?"On":"Off"}</div></div></div><div className={`tgl ${lights?"on":""}`} onClick={()=>sL(!lights)}/></div>
+  <div className="ctrl"><div className="ctrl-l"><div className="ctrl-ico">🌡️</div><div><div className="ctrl-name">Temperature</div><div className="ctrl-sub">{temp}°F</div></div></div><div className="temp"><button className="temp-b" onClick={()=>sTemp(t=>Math.max(60,t-1))}>−</button><span className="temp-v">{temp}°F</span><button className="temp-b" onClick={()=>sTemp(t=>Math.min(85,t+1))}>+</button></div></div>
+  <div className="ctrl"><div className="ctrl-l"><div className="ctrl-ico">🔕</div><div><div className="ctrl-name">Do Not Disturb</div><div className="ctrl-sub">{dnd?"Active":"Off"}</div></div></div><div className={`tgl ${dnd?"on":""}`} onClick={()=>sD(!dnd)}/></div>
+  <div className="ctrl"><div className="ctrl-l"><div className="ctrl-ico">🪟</div><div><div className="ctrl-name">Curtains</div><div className="ctrl-sub">{cur?"Open":"Closed"}</div></div></div><div className={`tgl ${cur?"on":""}`} onClick={()=>sC(!cur)}/></div>
+  <div className="ctrl"><div className="ctrl-l"><div className="ctrl-ico">🎵</div><div><div className="ctrl-name">Music</div><div className="ctrl-sub">{mus?"Playing":"Off"}</div></div></div><div className={`tgl ${mus?"on":""}`} onClick={()=>sM(!mus)}/></div>
+  </div>
+  <button className="btn btn-gold" style={{marginBottom:8}}>🧹 Request Cleaning</button>
+  <button className="btn btn-outline" style={{marginBottom:8}}>🛏️ Extra Pillows</button>
+  <button className="btn btn-outline" style={{marginBottom:12}}>🧴 Toiletries Refill</button>
+  <div className="cd"><div className="cd-title">Room Info</div>{[["Hotel",P.hotel],["Suite",P.room],["Floor","4th"],["WiFi","ELITE-VIP"],["Password","FIFA2026!"]].map(([l,v],i)=><div key={i} className="irow"><span className="irow-l">{l}</span><span className="irow-r" style={{fontFamily:l==="Password"?"var(--fm)":"inherit"}}>{v}</span></div>)}</div></>
+}
+
+function Dining(){return<><div className="sec"><span>Dining</span> Menu</div>{MENU.map((m,i)=><div key={i} className="cd"><div className="meal-hd"><div className="meal-nm">{m.i} {m.m}</div><div className="meal-tm">{m.t}</div></div><div className="meal-tags">{m.items.map(it=><div key={it} className="meal-tag">{it}</div>)}</div></div>)}<div className="cd"><div className="cd-title">Dietary Preferences</div><div className="diets">{["🥩 Protein","🥗 Veggie","🌾 GF","🥛 DF","🍝 Halal","🥘 Kosher"].map(d=><button key={d} className="diet">{d}</button>)}</div></div></>}
+
+function Transit(){return<><div className="sec"><span>Transit</span> Tracker</div><div className="cd"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}><div className="cd-title" style={{margin:0}}>Live Routes</div><span className="pill pill-live">● LIVE</span></div>{BUS.map((b,i)=><div key={i} className="bus"><div><div className="bus-name">🚌 {b.r}</div><div className="bus-to">→ {b.to}</div></div><div style={{textAlign:"right"}}><div className="bus-eta">{b.eta}</div><span className={`bus-s ${b.ok?"bus-ok":"bus-late"}`}>{b.ok?"on-time":"delayed"}</span></div></div>)}</div><div className="cd"><div className="cd-title">Village Network</div>{VIL.map((v,i)=><div key={v} className="vrow"><div><div className="vrow-name">{v}</div><div className="vrow-sub">{v==="Greensboro"?"Your village":"~"+[18,12,25,22,15][i-1]+" min bus"}</div></div>{v==="Greensboro"?<span className="vrow-here">📍 Here</span>:<button className="btn btn-outline btn-sm">🛩️ ~{[3,2,4,4,2][i-1]}m</button>}</div>)}</div></>}
+
+const TABS=[{id:"home",ic:"🏠",lb:"Home"},{id:"evtol",ic:"🛩️",lb:"eVTOL"},{id:"fields",ic:"⚽",lb:"Fields"},{id:"well",ic:"❤️",lb:"Health"},{id:"room",ic:"🏨",lb:"Room"},{id:"dine",ic:"🍽️",lb:"Dining"},{id:"bus",ic:"🚌",lb:"Transit"}];
+
+function App(){
+  const[pg,sPg]=useState("home");const[lo,sLo]=useState(false);const[lang,sLang]=useState(LANGS[0]);const[time,sTime]=useState(new Date());
+  useEffect(()=>{const t=setInterval(()=>sTime(new Date()),1000);return()=>clearInterval(t)},[]);
+  const pages={home:<Home/>,evtol:<EVTOL/>,fields:<Fields/>,well:<Wellness/>,room:<Room/>,dine:<Dining/>,bus:<Transit/>};
+  return<div className="phone">
+    <div className="sbar"><span className="sbar-time">{time.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})}</span><div style={{display:"flex",gap:8,alignItems:"center"}}><span className="pill pill-live" style={{fontSize:8,padding:"2px 6px"}}>● LIVE</span><span style={{fontSize:11}}>📶</span><span style={{fontSize:11}}>🔋 87%</span></div></div>
+    <div className="hdr"><div className="hdr-left"><div className="hdr-av">{P.num}</div><div><div className="hdr-name">{P.flag} {P.name}</div><div className="hdr-sub">#{P.num} · {P.pos} · {P.village}</div></div></div><button className="hdr-lang" onClick={()=>sLo(true)}>{lang.f}</button></div>
+    <div className="scroll">{pages[pg]}</div>
+    <div className="tabs">{TABS.map(tab=><div key={tab.id} className={`tab ${pg===tab.id?"active":""}`} onClick={()=>sPg(tab.id)}><span className="tab-icon">{tab.ic}</span><span className="tab-label">{tab.lb}</span>{tab.id==="well"&&<div className="tab-dot"/>}</div>)}</div>
+    {lo&&<div className="modal-bg" onClick={()=>sLo(false)}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-handle"/><h3>🌐 Select Language</h3>{LANGS.map(l=><div key={l.c} className={`lang-opt ${lang.c===l.c?"sel":""}`} onClick={()=>{sLang(l);sLo(false)}}><span className="lang-fl">{l.f}</span><span className="lang-nm">{l.l}</span></div>)}</div></div>}
+  </div>
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
